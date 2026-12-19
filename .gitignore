@@ -1,0 +1,35 @@
+# Local-only folders (only CortexM0_open_Source_to_be_checkin is checked in)
+CortexM0_opensource_IDE/
+test/
+
+# Build & simulator artifacts
+build/
+**/fw_build/
+**/sim_build/
+obj_dir/
+
+# Python virtual environments & bytecode caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Compiled binaries, firmware images & simulation logs
+*.o
+*.d
+*.a
+*.elf
+*.bin
+*.hex
+*.lst
+!CortexM0_open_Source_to_be_checkin/runtime_bin/prebuilt_fw/*.hex
+!CortexM0_open_Source_to_be_checkin/runtime_bin/prebuilt_fw/*.lst
+*.log
+*.vcd
+*.fst
+
+# OS & editor files
+.DS_Store
+*.swp
+*~

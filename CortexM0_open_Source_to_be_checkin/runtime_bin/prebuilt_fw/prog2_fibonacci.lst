@@ -1,0 +1,318 @@
+
+/tmp/cm0_fw_build.O6whsU/prog2_fibonacci.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+00000054 <Reset_Handler>:
+  54:	480a      	ldr	r0, [pc, #40]	@ (80 <Reset_Handler+0x2c>)
+  56:	490b      	ldr	r1, [pc, #44]	@ (84 <Reset_Handler+0x30>)
+  58:	4a0b      	ldr	r2, [pc, #44]	@ (88 <Reset_Handler+0x34>)
+  5a:	4291      	cmp	r1, r2
+  5c:	d204      	bcs.n	68 <Reset_Handler+0x14>
+  5e:	6803      	ldr	r3, [r0, #0]
+  60:	600b      	str	r3, [r1, #0]
+  62:	3004      	adds	r0, #4
+  64:	3104      	adds	r1, #4
+  66:	e7f8      	b.n	5a <Reset_Handler+0x6>
+  68:	4908      	ldr	r1, [pc, #32]	@ (8c <Reset_Handler+0x38>)
+  6a:	4a09      	ldr	r2, [pc, #36]	@ (90 <Reset_Handler+0x3c>)
+  6c:	2300      	movs	r3, #0
+  6e:	4291      	cmp	r1, r2
+  70:	d202      	bcs.n	78 <Reset_Handler+0x24>
+  72:	600b      	str	r3, [r1, #0]
+  74:	3104      	adds	r1, #4
+  76:	e7fa      	b.n	6e <Reset_Handler+0x1a>
+  78:	f000 f82c 	bl	d4 <main>
+  7c:	e7fe      	b.n	7c <Reset_Handler+0x28>
+  7e:	0000      	.short	0x0000
+  80:	000002c0 	.word	0x000002c0
+  84:	20000400 	.word	0x20000400
+  88:	20000400 	.word	0x20000400
+  8c:	20000400 	.word	0x20000400
+  90:	20000400 	.word	0x20000400
+
+00000094 <NMI_Handler>:
+  94:	e7fe      	b.n	94 <NMI_Handler>
+  96:	46c0      	nop			@ (mov r8, r8)
+
+00000098 <HardFault_Handler>:
+  98:	e7fe      	b.n	98 <HardFault_Handler>
+  9a:	46c0      	nop			@ (mov r8, r8)
+
+0000009c <SVC_Handler>:
+  9c:	4770      	bx	lr
+  9e:	46c0      	nop			@ (mov r8, r8)
+
+000000a0 <PendSV_Handler>:
+  a0:	4770      	bx	lr
+  a2:	46c0      	nop			@ (mov r8, r8)
+
+000000a4 <SysTick_Handler>:
+  a4:	4770      	bx	lr
+  a6:	46c0      	nop			@ (mov r8, r8)
+
+000000a8 <UART_IRQHandler>:
+  a8:	4770      	bx	lr
+  aa:	46c0      	nop			@ (mov r8, r8)
+
+000000ac <KEY0_IRQHandler>:
+  ac:	4770      	bx	lr
+  ae:	46c0      	nop			@ (mov r8, r8)
+
+000000b0 <KEY1_IRQHandler>:
+  b0:	4770      	bx	lr
+  b2:	46c0      	nop			@ (mov r8, r8)
+
+000000b4 <KEY2_IRQHandler>:
+  b4:	4770      	bx	lr
+  b6:	46c0      	nop			@ (mov r8, r8)
+
+000000b8 <KEY3_IRQHandler>:
+  b8:	4770      	bx	lr
+  ba:	46c0      	nop			@ (mov r8, r8)
+
+000000bc <uart_putc>:
+  bc:	2301      	movs	r3, #1
+  be:	4903      	ldr	r1, [pc, #12]	@ (cc <uart_putc+0x10>)
+  c0:	680a      	ldr	r2, [r1, #0]
+  c2:	421a      	tst	r2, r3
+  c4:	d1fc      	bne.n	c0 <uart_putc+0x4>
+  c6:	4b02      	ldr	r3, [pc, #8]	@ (d0 <uart_putc+0x14>)
+  c8:	6018      	str	r0, [r3, #0]
+  ca:	4770      	bx	lr
+  cc:	40000104 	.word	0x40000104
+  d0:	40000108 	.word	0x40000108
+
+000000d4 <main>:
+  d4:	2200      	movs	r2, #0
+  d6:	b5f0      	push	{r4, r5, r6, r7, lr}
+  d8:	4b25      	ldr	r3, [pc, #148]	@ (170 <main+0x9c>)
+  da:	4e26      	ldr	r6, [pc, #152]	@ (174 <main+0xa0>)
+  dc:	4926      	ldr	r1, [pc, #152]	@ (178 <main+0xa4>)
+  de:	6032      	str	r2, [r6, #0]
+  e0:	601a      	str	r2, [r3, #0]
+  e2:	2301      	movs	r3, #1
+  e4:	4825      	ldr	r0, [pc, #148]	@ (17c <main+0xa8>)
+  e6:	600b      	str	r3, [r1, #0]
+  e8:	4925      	ldr	r1, [pc, #148]	@ (180 <main+0xac>)
+  ea:	b085      	sub	sp, #20
+  ec:	001c      	movs	r4, r3
+  ee:	189b      	adds	r3, r3, r2
+  f0:	c108      	stmia	r1!, {r3}
+  f2:	0022      	movs	r2, r4
+  f4:	4281      	cmp	r1, r0
+  f6:	d1f9      	bne.n	ec <main+0x18>
+  f8:	4c22      	ldr	r4, [pc, #136]	@ (184 <main+0xb0>)
+  fa:	7820      	ldrb	r0, [r4, #0]
+  fc:	2800      	cmp	r0, #0
+  fe:	d115      	bne.n	12c <main+0x58>
+ 100:	4b21      	ldr	r3, [pc, #132]	@ (188 <main+0xb4>)
+ 102:	0004      	movs	r4, r0
+ 104:	681d      	ldr	r5, [r3, #0]
+ 106:	2d00      	cmp	r5, #0
+ 108:	d114      	bne.n	134 <main+0x60>
+ 10a:	3030      	adds	r0, #48	@ 0x30
+ 10c:	f7ff ffd6 	bl	bc <uart_putc>
+ 110:	4c1e      	ldr	r4, [pc, #120]	@ (18c <main+0xb8>)
+ 112:	7820      	ldrb	r0, [r4, #0]
+ 114:	2800      	cmp	r0, #0
+ 116:	d127      	bne.n	168 <main+0x94>
+ 118:	2301      	movs	r3, #1
+ 11a:	491d      	ldr	r1, [pc, #116]	@ (190 <main+0xbc>)
+ 11c:	680a      	ldr	r2, [r1, #0]
+ 11e:	421a      	tst	r2, r3
+ 120:	d1fc      	bne.n	11c <main+0x48>
+ 122:	4a1c      	ldr	r2, [pc, #112]	@ (194 <main+0xc0>)
+ 124:	491c      	ldr	r1, [pc, #112]	@ (198 <main+0xc4>)
+ 126:	6011      	str	r1, [r2, #0]
+ 128:	6033      	str	r3, [r6, #0]
+ 12a:	e7fe      	b.n	12a <main+0x56>
+ 12c:	3401      	adds	r4, #1
+ 12e:	f7ff ffc5 	bl	bc <uart_putc>
+ 132:	e7e2      	b.n	fa <main+0x26>
+ 134:	466b      	mov	r3, sp
+ 136:	0028      	movs	r0, r5
+ 138:	3303      	adds	r3, #3
+ 13a:	210a      	movs	r1, #10
+ 13c:	3401      	adds	r4, #1
+ 13e:	18e7      	adds	r7, r4, r3
+ 140:	f000 f8b2 	bl	2a8 <__aeabi_uidivmod>
+ 144:	3130      	adds	r1, #48	@ 0x30
+ 146:	7039      	strb	r1, [r7, #0]
+ 148:	0028      	movs	r0, r5
+ 14a:	210a      	movs	r1, #10
+ 14c:	f000 f826 	bl	19c <__udivsi3>
+ 150:	002f      	movs	r7, r5
+ 152:	0005      	movs	r5, r0
+ 154:	2f09      	cmp	r7, #9
+ 156:	d8ed      	bhi.n	134 <main+0x60>
+ 158:	3c01      	subs	r4, #1
+ 15a:	ab01      	add	r3, sp, #4
+ 15c:	5ce0      	ldrb	r0, [r4, r3]
+ 15e:	f7ff ffad 	bl	bc <uart_putc>
+ 162:	2c00      	cmp	r4, #0
+ 164:	d1f8      	bne.n	158 <main+0x84>
+ 166:	e7d3      	b.n	110 <main+0x3c>
+ 168:	3401      	adds	r4, #1
+ 16a:	f7ff ffa7 	bl	bc <uart_putc>
+ 16e:	e7d0      	b.n	112 <main+0x3e>
+ 170:	20000080 	.word	0x20000080
+ 174:	40050000 	.word	0x40050000
+ 178:	20000084 	.word	0x20000084
+ 17c:	200000b0 	.word	0x200000b0
+ 180:	20000088 	.word	0x20000088
+ 184:	000002b4 	.word	0x000002b4
+ 188:	200000ac 	.word	0x200000ac
+ 18c:	000002bd 	.word	0x000002bd
+ 190:	40000104 	.word	0x40000104
+ 194:	20000100 	.word	0x20000100
+ 198:	cafebabe 	.word	0xcafebabe
+
+0000019c <__udivsi3>:
+ 19c:	2200      	movs	r2, #0
+ 19e:	0843      	lsrs	r3, r0, #1
+ 1a0:	428b      	cmp	r3, r1
+ 1a2:	d374      	bcc.n	28e <__udivsi3+0xf2>
+ 1a4:	0903      	lsrs	r3, r0, #4
+ 1a6:	428b      	cmp	r3, r1
+ 1a8:	d35f      	bcc.n	26a <__udivsi3+0xce>
+ 1aa:	0a03      	lsrs	r3, r0, #8
+ 1ac:	428b      	cmp	r3, r1
+ 1ae:	d344      	bcc.n	23a <__udivsi3+0x9e>
+ 1b0:	0b03      	lsrs	r3, r0, #12
+ 1b2:	428b      	cmp	r3, r1
+ 1b4:	d328      	bcc.n	208 <__udivsi3+0x6c>
+ 1b6:	0c03      	lsrs	r3, r0, #16
+ 1b8:	428b      	cmp	r3, r1
+ 1ba:	d30d      	bcc.n	1d8 <__udivsi3+0x3c>
+ 1bc:	22ff      	movs	r2, #255	@ 0xff
+ 1be:	0209      	lsls	r1, r1, #8
+ 1c0:	ba12      	rev	r2, r2
+ 1c2:	0c03      	lsrs	r3, r0, #16
+ 1c4:	428b      	cmp	r3, r1
+ 1c6:	d302      	bcc.n	1ce <__udivsi3+0x32>
+ 1c8:	1212      	asrs	r2, r2, #8
+ 1ca:	0209      	lsls	r1, r1, #8
+ 1cc:	d065      	beq.n	29a <__udivsi3+0xfe>
+ 1ce:	0b03      	lsrs	r3, r0, #12
+ 1d0:	428b      	cmp	r3, r1
+ 1d2:	d319      	bcc.n	208 <__udivsi3+0x6c>
+ 1d4:	e000      	b.n	1d8 <__udivsi3+0x3c>
+ 1d6:	0a09      	lsrs	r1, r1, #8
+ 1d8:	0bc3      	lsrs	r3, r0, #15
+ 1da:	428b      	cmp	r3, r1
+ 1dc:	d301      	bcc.n	1e2 <__udivsi3+0x46>
+ 1de:	03cb      	lsls	r3, r1, #15
+ 1e0:	1ac0      	subs	r0, r0, r3
+ 1e2:	4152      	adcs	r2, r2
+ 1e4:	0b83      	lsrs	r3, r0, #14
+ 1e6:	428b      	cmp	r3, r1
+ 1e8:	d301      	bcc.n	1ee <__udivsi3+0x52>
+ 1ea:	038b      	lsls	r3, r1, #14
+ 1ec:	1ac0      	subs	r0, r0, r3
+ 1ee:	4152      	adcs	r2, r2
+ 1f0:	0b43      	lsrs	r3, r0, #13
+ 1f2:	428b      	cmp	r3, r1
+ 1f4:	d301      	bcc.n	1fa <__udivsi3+0x5e>
+ 1f6:	034b      	lsls	r3, r1, #13
+ 1f8:	1ac0      	subs	r0, r0, r3
+ 1fa:	4152      	adcs	r2, r2
+ 1fc:	0b03      	lsrs	r3, r0, #12
+ 1fe:	428b      	cmp	r3, r1
+ 200:	d301      	bcc.n	206 <__udivsi3+0x6a>
+ 202:	030b      	lsls	r3, r1, #12
+ 204:	1ac0      	subs	r0, r0, r3
+ 206:	4152      	adcs	r2, r2
+ 208:	0ac3      	lsrs	r3, r0, #11
+ 20a:	428b      	cmp	r3, r1
+ 20c:	d301      	bcc.n	212 <__udivsi3+0x76>
+ 20e:	02cb      	lsls	r3, r1, #11
+ 210:	1ac0      	subs	r0, r0, r3
+ 212:	4152      	adcs	r2, r2
+ 214:	0a83      	lsrs	r3, r0, #10
+ 216:	428b      	cmp	r3, r1
+ 218:	d301      	bcc.n	21e <__udivsi3+0x82>
+ 21a:	028b      	lsls	r3, r1, #10
+ 21c:	1ac0      	subs	r0, r0, r3
+ 21e:	4152      	adcs	r2, r2
+ 220:	0a43      	lsrs	r3, r0, #9
+ 222:	428b      	cmp	r3, r1
+ 224:	d301      	bcc.n	22a <__udivsi3+0x8e>
+ 226:	024b      	lsls	r3, r1, #9
+ 228:	1ac0      	subs	r0, r0, r3
+ 22a:	4152      	adcs	r2, r2
+ 22c:	0a03      	lsrs	r3, r0, #8
+ 22e:	428b      	cmp	r3, r1
+ 230:	d301      	bcc.n	236 <__udivsi3+0x9a>
+ 232:	020b      	lsls	r3, r1, #8
+ 234:	1ac0      	subs	r0, r0, r3
+ 236:	4152      	adcs	r2, r2
+ 238:	d2cd      	bcs.n	1d6 <__udivsi3+0x3a>
+ 23a:	09c3      	lsrs	r3, r0, #7
+ 23c:	428b      	cmp	r3, r1
+ 23e:	d301      	bcc.n	244 <__udivsi3+0xa8>
+ 240:	01cb      	lsls	r3, r1, #7
+ 242:	1ac0      	subs	r0, r0, r3
+ 244:	4152      	adcs	r2, r2
+ 246:	0983      	lsrs	r3, r0, #6
+ 248:	428b      	cmp	r3, r1
+ 24a:	d301      	bcc.n	250 <__udivsi3+0xb4>
+ 24c:	018b      	lsls	r3, r1, #6
+ 24e:	1ac0      	subs	r0, r0, r3
+ 250:	4152      	adcs	r2, r2
+ 252:	0943      	lsrs	r3, r0, #5
+ 254:	428b      	cmp	r3, r1
+ 256:	d301      	bcc.n	25c <__udivsi3+0xc0>
+ 258:	014b      	lsls	r3, r1, #5
+ 25a:	1ac0      	subs	r0, r0, r3
+ 25c:	4152      	adcs	r2, r2
+ 25e:	0903      	lsrs	r3, r0, #4
+ 260:	428b      	cmp	r3, r1
+ 262:	d301      	bcc.n	268 <__udivsi3+0xcc>
+ 264:	010b      	lsls	r3, r1, #4
+ 266:	1ac0      	subs	r0, r0, r3
+ 268:	4152      	adcs	r2, r2
+ 26a:	08c3      	lsrs	r3, r0, #3
+ 26c:	428b      	cmp	r3, r1
+ 26e:	d301      	bcc.n	274 <__udivsi3+0xd8>
+ 270:	00cb      	lsls	r3, r1, #3
+ 272:	1ac0      	subs	r0, r0, r3
+ 274:	4152      	adcs	r2, r2
+ 276:	0883      	lsrs	r3, r0, #2
+ 278:	428b      	cmp	r3, r1
+ 27a:	d301      	bcc.n	280 <__udivsi3+0xe4>
+ 27c:	008b      	lsls	r3, r1, #2
+ 27e:	1ac0      	subs	r0, r0, r3
+ 280:	4152      	adcs	r2, r2
+ 282:	0843      	lsrs	r3, r0, #1
+ 284:	428b      	cmp	r3, r1
+ 286:	d301      	bcc.n	28c <__udivsi3+0xf0>
+ 288:	004b      	lsls	r3, r1, #1
+ 28a:	1ac0      	subs	r0, r0, r3
+ 28c:	4152      	adcs	r2, r2
+ 28e:	1a41      	subs	r1, r0, r1
+ 290:	d200      	bcs.n	294 <__udivsi3+0xf8>
+ 292:	4601      	mov	r1, r0
+ 294:	4152      	adcs	r2, r2
+ 296:	4610      	mov	r0, r2
+ 298:	4770      	bx	lr
+ 29a:	e7ff      	b.n	29c <__udivsi3+0x100>
+ 29c:	b501      	push	{r0, lr}
+ 29e:	2000      	movs	r0, #0
+ 2a0:	f000 f806 	bl	2b0 <__aeabi_idiv0>
+ 2a4:	bd02      	pop	{r1, pc}
+ 2a6:	46c0      	nop			@ (mov r8, r8)
+
+000002a8 <__aeabi_uidivmod>:
+ 2a8:	2900      	cmp	r1, #0
+ 2aa:	d0f7      	beq.n	29c <__udivsi3+0x100>
+ 2ac:	e776      	b.n	19c <__udivsi3>
+ 2ae:	4770      	bx	lr
+
+000002b0 <__aeabi_idiv0>:
+ 2b0:	4770      	bx	lr
+ 2b2:	46c0      	nop			@ (mov r8, r8)
+ 2b4:	28424946 	.word	0x28424946
+ 2b8:	3d293131 	.word	0x3d293131
+ 2bc:	000a0d00 	.word	0x000a0d00

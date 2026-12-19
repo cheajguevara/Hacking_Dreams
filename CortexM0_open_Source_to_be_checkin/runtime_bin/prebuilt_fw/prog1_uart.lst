@@ -1,0 +1,119 @@
+
+/tmp/cm0_fw_build.O6whsU/prog1_uart.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+00000054 <Reset_Handler>:
+  54:	480a      	ldr	r0, [pc, #40]	@ (80 <Reset_Handler+0x2c>)
+  56:	490b      	ldr	r1, [pc, #44]	@ (84 <Reset_Handler+0x30>)
+  58:	4a0b      	ldr	r2, [pc, #44]	@ (88 <Reset_Handler+0x34>)
+  5a:	4291      	cmp	r1, r2
+  5c:	d204      	bcs.n	68 <Reset_Handler+0x14>
+  5e:	6803      	ldr	r3, [r0, #0]
+  60:	600b      	str	r3, [r1, #0]
+  62:	3004      	adds	r0, #4
+  64:	3104      	adds	r1, #4
+  66:	e7f8      	b.n	5a <Reset_Handler+0x6>
+  68:	4908      	ldr	r1, [pc, #32]	@ (8c <Reset_Handler+0x38>)
+  6a:	4a09      	ldr	r2, [pc, #36]	@ (90 <Reset_Handler+0x3c>)
+  6c:	2300      	movs	r3, #0
+  6e:	4291      	cmp	r1, r2
+  70:	d202      	bcs.n	78 <Reset_Handler+0x24>
+  72:	600b      	str	r3, [r1, #0]
+  74:	3104      	adds	r1, #4
+  76:	e7fa      	b.n	6e <Reset_Handler+0x1a>
+  78:	f000 f820 	bl	bc <main>
+  7c:	e7fe      	b.n	7c <Reset_Handler+0x28>
+  7e:	0000      	.short	0x0000
+  80:	00000130 	.word	0x00000130
+  84:	20000400 	.word	0x20000400
+  88:	20000400 	.word	0x20000400
+  8c:	20000400 	.word	0x20000400
+  90:	20000400 	.word	0x20000400
+
+00000094 <NMI_Handler>:
+  94:	e7fe      	b.n	94 <NMI_Handler>
+  96:	46c0      	nop			@ (mov r8, r8)
+
+00000098 <HardFault_Handler>:
+  98:	e7fe      	b.n	98 <HardFault_Handler>
+  9a:	46c0      	nop			@ (mov r8, r8)
+
+0000009c <SVC_Handler>:
+  9c:	4770      	bx	lr
+  9e:	46c0      	nop			@ (mov r8, r8)
+
+000000a0 <PendSV_Handler>:
+  a0:	4770      	bx	lr
+  a2:	46c0      	nop			@ (mov r8, r8)
+
+000000a4 <SysTick_Handler>:
+  a4:	4770      	bx	lr
+  a6:	46c0      	nop			@ (mov r8, r8)
+
+000000a8 <UART_IRQHandler>:
+  a8:	4770      	bx	lr
+  aa:	46c0      	nop			@ (mov r8, r8)
+
+000000ac <KEY0_IRQHandler>:
+  ac:	4770      	bx	lr
+  ae:	46c0      	nop			@ (mov r8, r8)
+
+000000b0 <KEY1_IRQHandler>:
+  b0:	4770      	bx	lr
+  b2:	46c0      	nop			@ (mov r8, r8)
+
+000000b4 <KEY2_IRQHandler>:
+  b4:	4770      	bx	lr
+  b6:	46c0      	nop			@ (mov r8, r8)
+
+000000b8 <KEY3_IRQHandler>:
+  b8:	4770      	bx	lr
+  ba:	46c0      	nop			@ (mov r8, r8)
+
+000000bc <main>:
+  bc:	2201      	movs	r2, #1
+  be:	4b0e      	ldr	r3, [pc, #56]	@ (f8 <main+0x3c>)
+  c0:	b570      	push	{r4, r5, r6, lr}
+  c2:	601a      	str	r2, [r3, #0]
+  c4:	4b0d      	ldr	r3, [pc, #52]	@ (fc <main+0x40>)
+  c6:	490e      	ldr	r1, [pc, #56]	@ (100 <main+0x44>)
+  c8:	601a      	str	r2, [r3, #0]
+  ca:	2300      	movs	r3, #0
+  cc:	480d      	ldr	r0, [pc, #52]	@ (104 <main+0x48>)
+  ce:	600b      	str	r3, [r1, #0]
+  d0:	4d0d      	ldr	r5, [pc, #52]	@ (108 <main+0x4c>)
+  d2:	4b0e      	ldr	r3, [pc, #56]	@ (10c <main+0x50>)
+  d4:	781c      	ldrb	r4, [r3, #0]
+  d6:	2c00      	cmp	r4, #0
+  d8:	d108      	bne.n	ec <main+0x30>
+  da:	2301      	movs	r3, #1
+  dc:	6802      	ldr	r2, [r0, #0]
+  de:	421a      	tst	r2, r3
+  e0:	d1fc      	bne.n	dc <main+0x20>
+  e2:	4a0b      	ldr	r2, [pc, #44]	@ (110 <main+0x54>)
+  e4:	480b      	ldr	r0, [pc, #44]	@ (114 <main+0x58>)
+  e6:	6010      	str	r0, [r2, #0]
+  e8:	600b      	str	r3, [r1, #0]
+  ea:	e7fe      	b.n	ea <main+0x2e>
+  ec:	3301      	adds	r3, #1
+  ee:	6806      	ldr	r6, [r0, #0]
+  f0:	4216      	tst	r6, r2
+  f2:	d1fc      	bne.n	ee <main+0x32>
+  f4:	602c      	str	r4, [r5, #0]
+  f6:	e7ed      	b.n	d4 <main+0x18>
+  f8:	40050014 	.word	0x40050014
+  fc:	40050010 	.word	0x40050010
+ 100:	40050000 	.word	0x40050000
+ 104:	40000104 	.word	0x40000104
+ 108:	40000108 	.word	0x40000108
+ 10c:	00000118 	.word	0x00000118
+ 110:	20000100 	.word	0x20000100
+ 114:	cafebabe 	.word	0xcafebabe
+ 118:	6c6c6548 	.word	0x6c6c6548
+ 11c:	6f43206f 	.word	0x6f43206f
+ 120:	78657472 	.word	0x78657472
+ 124:	20304d2d 	.word	0x20304d2d
+ 128:	21436f53 	.word	0x21436f53
+ 12c:	00000a0d 	.word	0x00000a0d
